@@ -163,4 +163,38 @@ export const foundationSeoCopy: VerticalSeoCopy = {
   },
 };
 
+export const schoolSeoCopy: VerticalSeoCopy = {
+  intro:
+    'Champan Heritage School is a new school in Laukariya, East Champaran, run by Star Universal Foundation, Delhi. Admissions for session 2027–2028 open from January 2027 for Nursery to Class 10, with a focus on value-based education, digital classrooms, and a safe campus environment.',
+  sections: [
+    {
+      heading: 'A school opening in East Champaran',
+      paragraphs: [
+        'Families looking for a school in Laukariya and East Champaran often want two things: a serious academic environment and a campus they can trust. Champan Heritage School is being set up for that purpose — modern teaching with heritage values, from Nursery through Class 10.',
+      ],
+      bullets: [
+        'Nursery to 10th under one campus',
+        'Free admission for session 2027–2028',
+        'Admission process starts January 2027',
+        'Smart class and digital learning',
+        'Safe, disciplined environment with caring teachers',
+      ],
+    },
+    {
+      heading: 'Location and how to enquire',
+      paragraphs: [
+        'The campus is on Hospital Road, Laukariya, East Champaran, Bihar 845440. You can call +91 98011 54761, write to heritagechamparan@gmail.com, or use the enquiry form on this site. Share the class you are considering and we will guide you through next steps.',
+      ],
+    },
+  ],
+  cta: {
+    heading: 'Enquire for session 2027–2028',
+    paragraphs: [
+      'Tell us your child’s class and your questions. The school team will respond with admission guidance for Champan Heritage School, Laukariya.',
+    ],
+    href: '/contact-school',
+    label: 'Contact the School',
+  },
+};
+
 

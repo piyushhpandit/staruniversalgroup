@@ -3,6 +3,7 @@ import LandingPage from './pages/LandingPage';
 import Events from './pages/Events';
 import Foundation from './pages/Foundation';
 import Travel from './pages/Travel';
+import School from './pages/School';
 import AboutUs from './pages/Events/aboutUs';
 import Clients from './pages/Events/clients';
 import Images from './pages/Events/images';
@@ -13,14 +14,16 @@ import HolidayPackage from './pages/Travel/Tours/holidayPackage';
 import Donation from './pages/Foundation/donation';
 import FoundationAboutUs from './pages/Foundation/foundationaboutus';
 import Gallery from './pages/Foundation/gallery';
+import SchoolAboutUs from './pages/School/schoolaboutus';
 import ContactEvent from './pages/ContactUs/ContactEvent';
 import ContactFoundation from './pages/ContactUs/ContactFoundation';
 import ContactTravel from './pages/ContactUs/ContactTravel';
+import ContactSchool from './pages/ContactUs/ContactSchool';
 import EventsWeddingPlannerPatna from './pages/Seo/EventsWeddingPlannerPatna';
 import EventsLocationLanding from './pages/Seo/EventsLocationLanding';
 import EventsCityServiceDynamic from './pages/Seo/EventsCityServiceDynamic';
 import SeoShell from './seo/SeoShell';
-import { eventsFAQs, foundationFAQs, travelFAQs } from './content/faqs';
+import { eventsFAQs, foundationFAQs, schoolFAQs, travelFAQs } from './content/faqs';
 import { faqPage } from './seo/schema';
 
 
@@ -31,8 +34,8 @@ function App() {
         path="/"
         element={
           <SeoShell
-            title="Star Universal Group | Events, Travel & Foundation"
-            description="Star Universal Group offers event planning in Bihar, tour & travel services for India and Nepal, and foundation work supporting communities."
+            title="Star Universal Group | Events, Travel, Foundation & School"
+            description="Star Universal Group offers event planning in Bihar, tour & travel services for India and Nepal, foundation work supporting communities, and Champan Heritage School in East Champaran."
             canonicalPath="/"
           >
             <LandingPage />
@@ -62,6 +65,19 @@ function App() {
             jsonLd={[{ id: 'faq', data: faqPage(foundationFAQs) }]}
           >
             <Foundation />
+          </SeoShell>
+        }
+      />
+      <Route
+        path="/school"
+        element={
+          <SeoShell
+            title="Champan Heritage School | Laukariya, East Champaran | Star Universal"
+            description="Champan Heritage School in Laukariya, East Champaran — Nursery to 10th. Free admission for 2027–2028 starts January 2027. Run by Star Universal Foundation, Delhi."
+            canonicalPath="/school"
+            jsonLd={[{ id: 'faq', data: faqPage(schoolFAQs) }]}
+          >
+            <School />
           </SeoShell>
         }
       />
@@ -262,6 +278,18 @@ function App() {
           </SeoShell>
         }
       />
+      <Route
+        path="/schoolaboutus"
+        element={
+          <SeoShell
+            title="About Champan Heritage School | East Champaran"
+            description="Learn about Champan Heritage School in Laukariya — mission, values, and a new campus run by Star Universal Foundation, Delhi."
+            canonicalPath="/schoolaboutus"
+          >
+            <SchoolAboutUs />
+          </SeoShell>
+        }
+      />
 
       {/* Contact forms: keep accessible but noindex */}
       <Route
@@ -300,6 +328,19 @@ function App() {
             robots="noindex,follow"
           >
             <ContactTravel />
+          </SeoShell>
+        }
+      />
+      <Route
+        path="/contact-school"
+        element={
+          <SeoShell
+            title="Contact Champan Heritage School | Admission Enquiry"
+            description="Enquire about admission at Champan Heritage School, Laukariya, East Champaran. Session 2027–2028, Nursery to 10th."
+            canonicalPath="/contact-school"
+            robots="noindex,follow"
+          >
+            <ContactSchool />
           </SeoShell>
         }
       />

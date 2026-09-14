@@ -57,6 +57,13 @@ export const theme = {
       gradient: 'linear-gradient(135deg, #ee44aa, #cc2288)',
       icon: '✈️',
       bgParticle: 'rgba(238, 68, 170, 0.05)'
+    },
+    school: {
+      primary: '#ff8800',
+      secondary: '#ffdd00',
+      gradient: 'linear-gradient(135deg, #ff8800, #ffdd00)',
+      icon: '🎓',
+      bgParticle: 'rgba(255, 136, 0, 0.05)'
     }
   },
 

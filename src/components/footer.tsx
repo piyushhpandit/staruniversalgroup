@@ -19,6 +19,7 @@ const Footer = () => {
     { name: 'Event Company in Bihar', href: '/events/bihar' },
     { name: 'Foundation', href: '/foundation' },
     { name: 'Travel', href: '/travel' },
+    { name: 'Champan Heritage School', href: '/school' },
     { name: 'Tour Packages for Nepal', href: '/travel/nepal' },
     { name: 'Tour & Travel Services in India', href: '/travel/india' },
     { name: 'About Us (Events)', href: '/aboutus' },
@@ -112,7 +113,7 @@ const Footer = () => {
                 lineHeight: '1.6'
               }}
             >
-              Illuminating possibilities across events, foundation work, and travel experiences.
+              Illuminating possibilities across events, foundation work, travel, and education.
               Where vision meets reality.
             </p>
 
@@ -316,6 +317,28 @@ const Footer = () => {
                   </p>
                   <p style={{ ...theme.typography.body.small, color: theme.colors.text.secondary }}>
                     📧 staruniversalfoundation@gmail.com
+                  </p>
+                </div>
+
+                <div
+                  style={{
+                    background: theme.colors.dark.secondary,
+                    padding: theme.spacing.md,
+                    borderRadius: theme.borderRadius.lg,
+                    textAlign: "left",
+                  }}
+                >
+                  <h5 style={{ ...theme.typography.heading.h4, marginBottom: theme.spacing.sm }}>
+                    📍 Champan Heritage School
+                  </h5>
+                  <p style={{ ...theme.typography.body.small, color: theme.colors.text.secondary }}>
+                    Hospital Road, Laukariya, East Champaran, Bihar 845440
+                  </p>
+                  <p style={{ ...theme.typography.body.small, color: theme.colors.text.secondary }}>
+                    📱 +91 98011 54761
+                  </p>
+                  <p style={{ ...theme.typography.body.small, color: theme.colors.text.secondary }}>
+                    📧 heritagechamparan@gmail.com
                   </p>
                 </div>
               </div>

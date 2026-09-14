@@ -14,3 +14,7 @@ export const sendTravelInquiry = async (data) => {
 export const sendFoundationInquiry = async (data) => {
   return await api.post("/contact/foundation", data);
 };
+
+export const sendSchoolInquiry = async (data) => {
+  return await api.post("/contact/school", data);
+};

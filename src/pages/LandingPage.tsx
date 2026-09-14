@@ -5,6 +5,7 @@ import logo from '../assets/SUGLogo.png';
 import logotravel from '../assets/SUGTravel.jpg'
 import logoFoundatiton from '../assets/SUGFoundation.png'
 import logoEvents from '../assets/SUGEvent.jpg'
+import logoSchool from '../assets/school/logo.jpg'
 
 const options = [
   {
@@ -33,6 +34,15 @@ const options = [
     logo: logoFoundatiton,
     gradient: 'linear-gradient(135deg, #ffdd00, #ffaa00)',
     color: '#ffaa00'
+  },
+  {
+    title: 'Champan Heritage School',
+    route: '/school',
+    description: 'A new school opening in East Champaran — Nursery to 10th.',
+    icon: '🎓',
+    logo: logoSchool,
+    gradient: 'linear-gradient(135deg, #ff8800, #ffdd00)',
+    color: '#ff8800'
   },
 ];
 
@@ -154,6 +164,20 @@ export default function LandingPage() {
             zIndex: 1,
           }}
         />
+        <div
+          style={{
+            position: "absolute",
+            top: "75%",
+            left: "22%",
+            width: "3px",
+            height: "3px",
+            background: "#ff8800",
+            borderRadius: "50%",
+            animation: "float 9s ease-in-out infinite reverse",
+            boxShadow: "0 0 8px #ff8800",
+            zIndex: 1,
+          }}
+        />
 
         {/* Hero Content */}
         <div
@@ -220,7 +244,7 @@ export default function LandingPage() {
                 margin: "0 auto",
               }}
             >
-              Illuminating possibilities across events, foundation work, and travel experiences
+              Illuminating possibilities across events, travel, foundation work, and education
             </p>
           </div>
 
@@ -228,7 +252,7 @@ export default function LandingPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: isMobile ? "1fr" : "repeat(auto-fit, minmax(320px, 1fr))",
+              gridTemplateColumns: isMobile ? "1fr" : "repeat(auto-fit, minmax(260px, 1fr))",
               gap: isMobile ? "1.5rem" : "2rem",
               maxWidth: "1200px",
               width: "100%",

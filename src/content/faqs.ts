@@ -162,4 +162,37 @@ export const foundationFAQs: FaqItem[] = [
   },
 ];
 
+export const schoolFAQs: FaqItem[] = [
+  {
+    question: 'When does Champan Heritage School open admissions?',
+    answer:
+      'Admission for session 2027–2028 starts in January 2027. You can enquire now through the school contact form, phone, or email so the team can guide you before enrolment begins.',
+  },
+  {
+    question: 'Which classes will Champan Heritage School offer?',
+    answer:
+      'The school will offer Nursery to Class 10. Share the class you are considering in your enquiry so we can note your preference for the opening session.',
+  },
+  {
+    question: 'Where is Champan Heritage School located?',
+    answer:
+      'The campus is on Hospital Road, Laukariya, East Champaran, Bihar 845440. You can also call +91 98011 54761 or email heritagechamparan@gmail.com.',
+  },
+  {
+    question: 'Is Champan Heritage School part of Star Universal Foundation?',
+    answer:
+      'Yes. Champan Heritage School is run by Star Universal Foundation, Delhi. It is the education vertical of Star Universal Group, alongside events, travel, and foundation programmes.',
+  },
+  {
+    question: 'Is admission free for 2027–2028?',
+    answer:
+      'Yes. Free admission is open for session 2027–2028. Use the enquiry form or call the school number for the current process and documents required.',
+  },
+  {
+    question: 'How do I enquire about admission?',
+    answer:
+      'Use the school enquiry form on this website, call +91 98011 54761, or email heritagechamparan@gmail.com. Include the parent name, phone number, and the class you are applying for.',
+  },
+];
+
 
