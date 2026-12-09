@@ -71,7 +71,7 @@ const SchoolAboutUs = () => {
       }}>
         <img
           src={schoolLogo}
-          alt="Champan Heritage School emblem"
+          alt="Champaran Heritage School emblem"
           style={{ width: isMobile ? '120px' : '160px', height: 'auto', marginBottom: '28px' }}
         />
         <h1 style={{
@@ -83,7 +83,7 @@ const SchoolAboutUs = () => {
             background: theme.services.school.gradient,
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent'
-          }}>Champan Heritage School</span>
+          }}>Champaran Heritage School</span>
         </h1>
         <p style={{
           maxWidth: '720px',
@@ -110,7 +110,7 @@ const SchoolAboutUs = () => {
       }}>
         <img
           src={campus}
-          alt="Champan Heritage School campus"
+          alt="Champaran Heritage School campus"
           style={{
             width: '100%',
             borderRadius: '20px',

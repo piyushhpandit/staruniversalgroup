@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useIsMobile } from '../hooks/useMediaQuery';
 import logo from '../assets/SUGLogo.png';
@@ -36,7 +36,7 @@ const options = [
     color: '#ffaa00'
   },
   {
-    title: 'Champan Heritage School',
+    title: 'Champaran Heritage School',
     route: '/school',
     description: 'A new school opening in East Champaran — Nursery to 10th.',
     icon: '🎓',
@@ -47,7 +47,6 @@ const options = [
 ];
 
 export default function LandingPage() {
-  const navigate = useNavigate();
   const isMobile = useIsMobile();
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [hoveredCard, setHoveredCard] = useState(null);
@@ -260,8 +259,9 @@ export default function LandingPage() {
             }}
           >
         {options.map((opt, index) => (
-          <div
+          <Link
             key={opt.route}
+            to={opt.route}
             style={{
               background: hoveredCard === index
                 ? `linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%)`
@@ -274,6 +274,9 @@ export default function LandingPage() {
               padding: isMobile ? "1.5rem" : "2.5rem",
               textAlign: "center",
               cursor: "pointer",
+              textDecoration: "none",
+              color: "inherit",
+              display: "block",
               transition: "all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
               transform: hoveredCard === index ? "translateY(-10px) scale(1.02)" : "translateY(0) scale(1)",
               boxShadow: hoveredCard === index
@@ -282,7 +285,6 @@ export default function LandingPage() {
               position: "relative",
               overflow: "hidden",
             }}
-            onClick={() => navigate(opt.route)}
             onMouseEnter={() => setHoveredCard(index)}
             onMouseLeave={() => setHoveredCard(null)}
           >
@@ -389,7 +391,7 @@ export default function LandingPage() {
                 </span>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
           </div>
 

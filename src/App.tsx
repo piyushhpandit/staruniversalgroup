@@ -35,7 +35,7 @@ function App() {
         element={
           <SeoShell
             title="Star Universal Group | Events, Travel, Foundation & School"
-            description="Star Universal Group offers event planning in Bihar, tour & travel services for India and Nepal, foundation work supporting communities, and Champan Heritage School in East Champaran."
+            description="Star Universal Group offers event planning in Bihar, tour & travel services for India and Nepal, foundation work supporting communities, and Champaran Heritage School in East Champaran."
             canonicalPath="/"
           >
             <LandingPage />
@@ -72,8 +72,8 @@ function App() {
         path="/school"
         element={
           <SeoShell
-            title="Champan Heritage School | Laukariya, East Champaran | Star Universal"
-            description="Champan Heritage School in Laukariya, East Champaran — Nursery to 10th. Free admission for 2027–2028 starts January 2027. Run by Star Universal Foundation, Delhi."
+            title="Champaran Heritage School | Laukariya, East Champaran | Star Universal"
+            description="Champaran Heritage School in Laukariya, East Champaran — Nursery to 10th. Free admission for 2027–2028 starts January 2027. Run by Star Universal Foundation, Delhi."
             canonicalPath="/school"
             jsonLd={[{ id: 'faq', data: faqPage(schoolFAQs) }]}
           >
@@ -282,8 +282,8 @@ function App() {
         path="/schoolaboutus"
         element={
           <SeoShell
-            title="About Champan Heritage School | East Champaran"
-            description="Learn about Champan Heritage School in Laukariya — mission, values, and a new campus run by Star Universal Foundation, Delhi."
+            title="About Champaran Heritage School | East Champaran"
+            description="Learn about Champaran Heritage School in Laukariya — mission, values, and a new campus run by Star Universal Foundation, Delhi."
             canonicalPath="/schoolaboutus"
           >
             <SchoolAboutUs />
@@ -335,8 +335,8 @@ function App() {
         path="/contact-school"
         element={
           <SeoShell
-            title="Contact Champan Heritage School | Admission Enquiry"
-            description="Enquire about admission at Champan Heritage School, Laukariya, East Champaran. Session 2027–2028, Nursery to 10th."
+            title="Contact Champaran Heritage School | Admission Enquiry"
+            description="Enquire about admission at Champaran Heritage School, Laukariya, East Champaran. Session 2027–2028, Nursery to 10th."
             canonicalPath="/contact-school"
             robots="noindex,follow"
           >

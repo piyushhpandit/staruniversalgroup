@@ -9,8 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "postbuild": "node scripts/generate-sitemap.mjs",
-    "deploy": "gh-pages -d dist",
+    "postbuild": "node scripts/generate-sitemap.mjs && node scripts/prerender-routes.mjs",
+    "deploy": "gh-pages -d dist --dotfiles",
     "analyze": "vite-bundle-visualizer"
   },
   "dependencies": {

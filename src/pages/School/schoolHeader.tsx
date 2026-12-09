@@ -82,7 +82,7 @@ const SchoolHeader = () => {
                 lineHeight: '1.2'
               }}
             >
-              Champan Heritage
+              Champaran Heritage
             </h2>
             <p
               style={{

@@ -19,7 +19,7 @@ const Footer = () => {
     { name: 'Event Company in Bihar', href: '/events/bihar' },
     { name: 'Foundation', href: '/foundation' },
     { name: 'Travel', href: '/travel' },
-    { name: 'Champan Heritage School', href: '/school' },
+    { name: 'Champaran Heritage School', href: '/school' },
     { name: 'Tour Packages for Nepal', href: '/travel/nepal' },
     { name: 'Tour & Travel Services in India', href: '/travel/india' },
     { name: 'About Us (Events)', href: '/aboutus' },
@@ -329,7 +329,7 @@ const Footer = () => {
                   }}
                 >
                   <h5 style={{ ...theme.typography.heading.h4, marginBottom: theme.spacing.sm }}>
-                    📍 Champan Heritage School
+                    📍 Champaran Heritage School
                   </h5>
                   <p style={{ ...theme.typography.body.small, color: theme.colors.text.secondary }}>
                     Hospital Road, Laukariya, East Champaran, Bihar 845440

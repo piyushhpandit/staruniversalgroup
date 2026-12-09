@@ -165,12 +165,12 @@ export const foundationSeoCopy: VerticalSeoCopy = {
 
 export const schoolSeoCopy: VerticalSeoCopy = {
   intro:
-    'Champan Heritage School is a new school in Laukariya, East Champaran, run by Star Universal Foundation, Delhi. Admissions for session 2027–2028 open from January 2027 for Nursery to Class 10, with a focus on value-based education, digital classrooms, and a safe campus environment.',
+    'Champaran Heritage School is a new school in Laukariya, East Champaran, run by Star Universal Foundation, Delhi. Admissions for session 2027–2028 open from January 2027 for Nursery to Class 10, with a focus on value-based education, digital classrooms, and a safe campus environment.',
   sections: [
     {
       heading: 'A school opening in East Champaran',
       paragraphs: [
-        'Families looking for a school in Laukariya and East Champaran often want two things: a serious academic environment and a campus they can trust. Champan Heritage School is being set up for that purpose — modern teaching with heritage values, from Nursery through Class 10.',
+        'Families looking for a school in Laukariya and East Champaran often want two things: a serious academic environment and a campus they can trust. Champaran Heritage School is being set up for that purpose — modern teaching with heritage values, from Nursery through Class 10.',
       ],
       bullets: [
         'Nursery to 10th under one campus',
@@ -190,7 +190,7 @@ export const schoolSeoCopy: VerticalSeoCopy = {
   cta: {
     heading: 'Enquire for session 2027–2028',
     paragraphs: [
-      'Tell us your child’s class and your questions. The school team will respond with admission guidance for Champan Heritage School, Laukariya.',
+      'Tell us your child’s class and your questions. The school team will respond with admission guidance for Champaran Heritage School, Laukariya.',
     ],
     href: '/contact-school',
     label: 'Contact the School',

@@ -154,7 +154,7 @@ const ContactSchool = ({ embedded = false, defaultInquiryType = '' }) => {
             padding: isMobile ? '0 0.5rem' : '0'
           }}>Enquire About Admission</h1>
           <p style={{ color: theme.colors.text.secondary, fontSize: isMobile ? '1rem' : '1.1rem', padding: isMobile ? '0 0.5rem' : '0' }}>
-            Champan Heritage School, Laukariya — session 2027–2028
+            Champaran Heritage School, Laukariya — session 2027–2028
           </p>
         </div>
 

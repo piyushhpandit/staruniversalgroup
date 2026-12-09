@@ -163,7 +163,7 @@ const School = () => {
             lineHeight: 1.1,
             color: '#fff',
           }}>
-            Champan Heritage School
+            Champaran Heritage School
             <br />
             <span style={{
               background: theme.services.school.gradient,
@@ -278,7 +278,7 @@ const School = () => {
         <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' }}>
           <img
             src={schoolLogo}
-            alt="Champan Heritage School emblem"
+            alt="Champaran Heritage School emblem"
             style={{
               width: isMobile ? '140px' : '180px',
               height: 'auto',
@@ -296,7 +296,7 @@ const School = () => {
             maxWidth: '760px',
             margin: '0 auto'
           }}>
-            Champan Heritage School is being established by Star Universal Foundation to bring modern,
+            Champaran Heritage School is being established by Star Universal Foundation to bring modern,
             value-based schooling to East Champaran. The campus at Hospital Road, Laukariya will serve
             families from Nursery through Class 10 in a safe, disciplined setting.
           </p>
@@ -385,7 +385,7 @@ const School = () => {
           </div>
           <img
             src={admission}
-            alt="Champan Heritage School admission announcement"
+            alt="Champaran Heritage School admission announcement"
             style={{
               width: '100%',
               borderRadius: '20px',
@@ -446,7 +446,7 @@ const School = () => {
         copy={schoolSeoCopy}
         faqs={schoolFAQs}
         accentColor="rgba(255, 136, 0, 0.35)"
-        h2Label="School in East Champaran (Champan Heritage School)"
+        h2Label="School in East Champaran (Champaran Heritage School)"
       />
       <Footer />
     </div>
