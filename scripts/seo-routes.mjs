@@ -177,4 +177,40 @@ export const SEO_ROUTES = [
     sitemap: false,
     robots: 'noindex,follow',
   },
+  {
+    path: '/event',
+    title: 'Event Management Company in Bihar | Star Universal Group',
+    description:
+      'Star Universal Group plans weddings, corporate events, and celebrations across Bihar with premium décor, trusted vendors, and seamless on-ground coordination.',
+    canonicalPath: '/events',
+    sitemap: false,
+    robots: 'noindex,follow',
+  },
+  {
+    path: '/schools',
+    title: 'Champaran Heritage School | Laukariya, East Champaran | Star Universal',
+    description:
+      'Champaran Heritage School in Laukariya, East Champaran — Nursery to 10th. Free admission for 2027–2028 starts January 2027. Run by Star Universal Foundation, Delhi.',
+    canonicalPath: '/school',
+    sitemap: false,
+    robots: 'noindex,follow',
+  },
+  {
+    path: '/foundations',
+    title: 'Foundation Working in Bihar | Star Universal Group',
+    description:
+      'Star Universal Foundation supports community initiatives in Bihar—education, healthcare and social impact programs. Learn about our work and how to contribute.',
+    canonicalPath: '/foundation',
+    sitemap: false,
+    robots: 'noindex,follow',
+  },
+  {
+    path: '/travels',
+    title: 'Tour & Travel Services in India | Nepal Tour Packages | Star Universal',
+    description:
+      'Book curated tour packages for India and Nepal with Star Universal—reliable planning, clear itineraries, and helpful support from start to finish.',
+    canonicalPath: '/travel',
+    sitemap: false,
+    robots: 'noindex,follow',
+  },
 ];

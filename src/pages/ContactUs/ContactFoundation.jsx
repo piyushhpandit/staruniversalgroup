@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import theme from '../../utils/theme';
 import { useIsMobile } from '../../hooks/useMediaQuery';
 import { sendFoundationInquiry } from '../../api/contactService';
+import { validateEmail, validatePhone } from '../../utils/formValidation';
 
 const ContactFoundation = ({ embedded = false, defaultInquiryType = '' }) => {
   const isMobile = useIsMobile();
@@ -25,17 +26,6 @@ const ContactFoundation = ({ embedded = false, defaultInquiryType = '' }) => {
     // Clear inquiryType validation error if it was set
     setErrors((prev) => (prev?.inquiryType ? { ...prev, inquiryType: '' } : prev));
   }, [defaultInquiryType]);
-
-  // Validation functions
-  const validateEmail = (email) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
-  const validatePhone = (phone) => {
-    const phoneRegex = /^[\d\s\-\+\(\)]{10,}$/;
-    return phoneRegex.test(phone.replace(/\s/g, ''));
-  };
 
   const validateForm = () => {
     const newErrors = {};
@@ -104,7 +94,7 @@ const ContactFoundation = ({ embedded = false, defaultInquiryType = '' }) => {
           email: '',
           phone: '',
           organization: '',
-          inquiryType: '',
+          inquiryType: defaultInquiryType || '',
           donationAmount: '',
           message: ''
         });

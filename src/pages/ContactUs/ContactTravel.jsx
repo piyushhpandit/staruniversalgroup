@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import theme from '../../utils/theme';
 import { useIsMobile } from '../../hooks/useMediaQuery';
 import { sendTravelInquiry } from '../../api/contactService';
+import { validateEmail, validatePhone, getLocalTodayISO, isPastDate } from '../../utils/formValidation';
 
 const ContactTravel = () => {
   const location = useLocation();
@@ -31,17 +32,6 @@ const ContactTravel = () => {
       if (el && typeof el.focus === 'function') el.focus();
     }, 0);
   }, [location?.state?.autofocus]);
-
-  // Validation functions
-  const validateEmail = (email) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
-  const validatePhone = (phone) => {
-    const phoneRegex = /^[\d\s\-\+\(\)]{10,}$/;
-    return phoneRegex.test(phone.replace(/\s/g, ''));
-  };
 
   const validateForm = () => {
     const newErrors = {};
@@ -74,13 +64,8 @@ const ContactTravel = () => {
 
     if (!formData.travelDate) {
       newErrors.travelDate = 'Travel date is required';
-    } else {
-      const selectedDate = new Date(formData.travelDate);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      if (selectedDate < today) {
-        newErrors.travelDate = 'Travel date cannot be in the past';
-      }
+    } else if (isPastDate(formData.travelDate)) {
+      newErrors.travelDate = 'Travel date cannot be in the past';
     }
 
     if (formData.travelers && (parseInt(formData.travelers) < 1 || parseInt(formData.travelers) > 50)) {
@@ -384,7 +369,7 @@ const ContactTravel = () => {
                 name="travelDate"
                 value={formData.travelDate}
                 onChange={handleChange}
-                min={new Date().toISOString().split('T')[0]}
+                min={getLocalTodayISO()}
                 style={errors.travelDate ? errorInputStyle : inputStyle}
                 onFocus={(e) => e.target.style.borderColor = theme.services.travel.primary}
                 onBlur={(e) => {

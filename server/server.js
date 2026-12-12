@@ -36,15 +36,51 @@ if (process.env.RESEND_API_KEY) {
   console.warn('⚠️ RESEND_API_KEY not set - email sending will fail');
 }
 
-// Helper function to format email HTML
-const formatEmailHTML = (data, type) => {
-  const typeLabels = {
-    event: 'Event Planning Inquiry',
-    foundation: 'Foundation Inquiry',
-    travel: 'Travel Inquiry'
-  };
+const TYPE_LABELS = {
+  event: 'Event Planning Inquiry',
+  foundation: 'Foundation Inquiry',
+  travel: 'Travel Inquiry',
+  school: 'School Admission Enquiry',
+};
 
-  const fields = {
+const CONTACT_CONFIG = {
+  event: {
+    logPrefix: 'EVENT',
+    displayName: 'Event',
+    subjectPrefix: 'New Event Inquiry',
+    requiredFields: ['name', 'email', 'phone', 'eventType', 'eventDate'],
+  },
+  foundation: {
+    logPrefix: 'FOUNDATION',
+    displayName: 'Foundation',
+    subjectPrefix: 'New Foundation Inquiry',
+    requiredFields: ['name', 'email', 'phone', 'inquiryType', 'message'],
+  },
+  travel: {
+    logPrefix: 'TRAVEL',
+    displayName: 'Travel',
+    subjectPrefix: 'New Travel Inquiry',
+    requiredFields: ['name', 'email', 'phone', 'tourType', 'destination', 'travelDate'],
+  },
+  school: {
+    logPrefix: 'SCHOOL',
+    displayName: 'School',
+    subjectPrefix: 'New School Inquiry',
+    requiredFields: ['name', 'email', 'phone', 'inquiryType', 'message'],
+  },
+};
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function getEmailFields(data, type) {
+  const fieldsByType = {
     event: [
       { label: 'Name', value: data.name },
       { label: 'Email', value: data.email },
@@ -75,13 +111,27 @@ const formatEmailHTML = (data, type) => {
       { label: 'Number of Travelers', value: data.travelers || 'Not specified' },
       { label: 'Budget Range', value: data.budget || 'Not specified' },
       { label: 'Additional Requirements', value: data.message || 'None' },
-    ]
+    ],
+    school: [
+      { label: 'Parent / Guardian Name', value: data.name },
+      { label: 'Email', value: data.email },
+      { label: 'Phone', value: data.phone },
+      { label: "Child's Name", value: data.childName || 'Not specified' },
+      { label: 'Inquiry Type', value: data.inquiryType },
+      { label: 'Class Applying For', value: data.classApplying || 'Not specified' },
+      { label: 'Message', value: data.message },
+    ],
   };
 
-  const fieldRows = fields[type].map(field => `
+  return fieldsByType[type];
+}
+
+// Helper function to format email HTML
+const formatEmailHTML = (data, type) => {
+  const fieldRows = getEmailFields(data, type).map(field => `
     <tr>
-      <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: 600; color: #333; width: 200px;">${field.label}:</td>
-      <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${field.value}</td>
+      <td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: 600; color: #333; width: 200px;">${escapeHtml(field.label)}:</td>
+      <td style="padding: 8px; border-bottom: 1px solid #eee; color: #666;">${escapeHtml(field.value)}</td>
     </tr>
   `).join('');
 
@@ -104,7 +154,7 @@ const formatEmailHTML = (data, type) => {
       <body>
         <div class="container">
           <div class="header">
-            <h2 style="margin: 0;">${typeLabels[type]}</h2>
+            <h2 style="margin: 0;">${escapeHtml(TYPE_LABELS[type])}</h2>
             <p style="margin: 5px 0 0 0; opacity: 0.9;">New inquiry from Star Universal website</p>
           </div>
           <div class="content">
@@ -124,86 +174,42 @@ const formatEmailHTML = (data, type) => {
 
 // Helper function to format plain text email
 const formatEmailText = (data, type) => {
-  const typeLabels = {
-    event: 'Event Planning Inquiry',
-    foundation: 'Foundation Inquiry',
-    travel: 'Travel Inquiry'
-  };
+  const textContent = getEmailFields(data, type)
+    .map(field => `${field.label}: ${field.value}`)
+    .join('\n');
 
-  const fields = {
-    event: [
-      { label: 'Name', value: data.name },
-      { label: 'Email', value: data.email },
-      { label: 'Phone', value: data.phone },
-      { label: 'Event Type', value: data.eventType },
-      { label: 'Event Date', value: data.eventDate },
-      { label: 'Guest Count', value: data.guestCount || 'Not specified' },
-      { label: 'Budget', value: data.budget || 'Not specified' },
-      { label: 'Venue Preference', value: data.venue || 'Not specified' },
-      { label: 'Additional Details', value: data.message || 'None' },
-    ],
-    foundation: [
-      { label: 'Name', value: data.name },
-      { label: 'Email', value: data.email },
-      { label: 'Phone', value: data.phone },
-      { label: 'Organization', value: data.organization || 'Not specified' },
-      { label: 'Inquiry Type', value: data.inquiryType },
-      { label: 'Donation Amount', value: data.donationAmount || 'Not specified' },
-      { label: 'Message', value: data.message },
-    ],
-    travel: [
-      { label: 'Name', value: data.name },
-      { label: 'Email', value: data.email },
-      { label: 'Phone', value: data.phone },
-      { label: 'Tour Type', value: data.tourType },
-      { label: 'Destination', value: data.destination },
-      { label: 'Travel Date', value: data.travelDate },
-      { label: 'Number of Travelers', value: data.travelers || 'Not specified' },
-      { label: 'Budget Range', value: data.budget || 'Not specified' },
-      { label: 'Additional Requirements', value: data.message || 'None' },
-    ]
-  };
-
-  const textContent = fields[type].map(field => `${field.label}: ${field.value}`).join('\n');
-
-  return `${typeLabels[type]}\n\nNew inquiry from Star Universal website\n\n${textContent}\n\nSubmitted at: ${new Date().toLocaleString()}\n\nThis email was sent from the Star Universal contact form.`;
+  return `${TYPE_LABELS[type]}\n\nNew inquiry from Star Universal website\n\n${textContent}\n\nSubmitted at: ${new Date().toLocaleString()}\n\nThis email was sent from the Star Universal contact form.`;
 };
 
-// Event contact form endpoint
-app.post('/api/contact/event', async (req, res) => {
-  const requestId = `EVENT-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+async function handleContactSubmission(type, req, res) {
+  const config = CONTACT_CONFIG[type];
+  const body = req.body || {};
+  const requestId = `${config.logPrefix}-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
   const timestamp = new Date().toISOString();
-  
-  console.log(`[${timestamp}] [${requestId}] 📧 Event contact form received:`, {
-    name: req.body.name,
-    email: req.body.email,
-    phone: req.body.phone,
-    eventType: req.body.eventType,
-    eventDate: req.body.eventDate,
-    ip: req.ip || req.connection.remoteAddress,
-    userAgent: req.get('user-agent')
+
+  console.log(`[${timestamp}] [${requestId}] 📧 ${config.displayName} contact form received:`, {
+    name: body.name,
+    email: body.email,
+    phone: body.phone,
+    ip: req.ip || req.connection?.remoteAddress,
+    userAgent: req.get('user-agent'),
   });
 
   try {
-    const { name, email, phone, eventType, eventDate, guestCount, budget, venue, message } = req.body;
+    const missing = {};
+    for (const field of config.requiredFields) {
+      if (!String(body[field] ?? '').trim()) {
+        missing[field] = true;
+      }
+    }
 
-    // Basic validation
-    if (!name || !email || !phone || !eventType || !eventDate) {
-      console.error(`[${timestamp}] [${requestId}] ❌ Validation failed - missing required fields:`, {
-        missing: {
-          name: !name,
-          email: !email,
-          phone: !phone,
-          eventType: !eventType,
-          eventDate: !eventDate
-        }
-      });
+    if (Object.keys(missing).length > 0) {
+      console.error(`[${timestamp}] [${requestId}] ❌ Validation failed - missing required fields:`, { missing });
       return res.status(400).json({ error: 'Missing required fields' });
     }
 
     console.log(`[${timestamp}] [${requestId}] ✅ Validation passed, preparing email...`);
 
-    // Check environment variables
     if (!process.env.RESEND_API_KEY) {
       throw new Error('RESEND_API_KEY environment variable is not set');
     }
@@ -212,267 +218,59 @@ app.post('/api/contact/event', async (req, res) => {
     }
 
     console.log(`[${timestamp}] [${requestId}] 📤 Sending email via Resend...`);
-    
-    // Send email using Resend (works with cloud deployments like Render)
-    // Note: 'to' must be an array according to Resend API
+
+    const subject = `${config.subjectPrefix} from ${body.name}`;
     const emailResult = await resend.emails.send({
       from: process.env.FROM_EMAIL || 'Star Universal <onboarding@resend.dev>',
-      to: [process.env.RECIPIENT_EMAIL], // Must be an array
-      replyTo: email,
-      subject: `New Event Inquiry from ${name}`,
-      html: formatEmailHTML(req.body, 'event'),
-      text: formatEmailText(req.body, 'event'),
+      to: [process.env.RECIPIENT_EMAIL],
+      replyTo: body.email,
+      subject,
+      html: formatEmailHTML(body, type),
+      text: formatEmailText(body, type),
     });
-    
-    // Log full response for debugging
+
     console.log(`[${timestamp}] [${requestId}] 📧 Resend API Response:`, JSON.stringify(emailResult, null, 2));
-    
-    // Check for errors in response
+
     if (emailResult.error) {
       console.error(`[${timestamp}] [${requestId}] ❌ Resend API Error:`, emailResult.error);
       throw new Error(`Resend API Error: ${JSON.stringify(emailResult.error)}`);
     }
-    
-    // Resend returns { data: { id: '...' } } on success
-    // But we'll be more lenient - if we get a response without error, consider it success
+
     const emailId = emailResult.data?.id || emailResult.id || 'unknown';
-    
     console.log(`[${timestamp}] [${requestId}] ✅ Email sent successfully:`, {
-      emailId: emailId,
+      emailId,
       recipient: process.env.RECIPIENT_EMAIL,
-      subject: `New Event Inquiry from ${name}`,
+      subject,
       from: process.env.FROM_EMAIL || 'Star Universal <onboarding@resend.dev>',
-      fullResponse: emailResult
     });
-    
-    res.status(200).json({ message: 'Email sent successfully' });
+
+    return res.status(200).json({ message: 'Email sent successfully' });
   } catch (error) {
     const errorTimestamp = new Date().toISOString();
-    console.error(`[${errorTimestamp}] [${requestId}] ❌ ERROR - Event contact form failed:`, {
+    console.error(`[${errorTimestamp}] [${requestId}] ❌ ERROR - ${config.displayName} contact form failed:`, {
       errorType: error.constructor.name,
       errorMessage: error.message,
       errorCode: error.code,
       stack: error.stack,
       requestData: {
-        name: req.body.name,
-        email: req.body.email,
-        eventType: req.body.eventType
+        name: body.name,
+        email: body.email,
       },
       environment: {
         hasResendKey: !!process.env.RESEND_API_KEY,
         hasRecipientEmail: !!process.env.RECIPIENT_EMAIL,
-        nodeEnv: process.env.NODE_ENV
-      }
-    });
-    
-    res.status(500).json({ 
-      error: 'Failed to send email'
-    });
-  }
-});
-
-// Foundation contact form endpoint
-app.post('/api/contact/foundation', async (req, res) => {
-  const requestId = `FOUNDATION-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-  const timestamp = new Date().toISOString();
-  
-  console.log(`[${timestamp}] [${requestId}] 📧 Foundation contact form received:`, {
-    name: req.body.name,
-    email: req.body.email,
-    phone: req.body.phone,
-    inquiryType: req.body.inquiryType,
-    organization: req.body.organization,
-    ip: req.ip || req.connection.remoteAddress,
-    userAgent: req.get('user-agent')
-  });
-
-  try {
-    const { name, email, phone, organization, inquiryType, donationAmount, message } = req.body;
-
-    // Basic validation
-    if (!name || !email || !phone || !inquiryType || !message) {
-      console.error(`[${timestamp}] [${requestId}] ❌ Validation failed - missing required fields:`, {
-        missing: {
-          name: !name,
-          email: !email,
-          phone: !phone,
-          inquiryType: !inquiryType,
-          message: !message
-        }
-      });
-      return res.status(400).json({ error: 'Missing required fields' });
-    }
-
-    console.log(`[${timestamp}] [${requestId}] ✅ Validation passed, preparing email...`);
-    
-    // Check environment variables
-    if (!process.env.RESEND_API_KEY) {
-      throw new Error('RESEND_API_KEY environment variable is not set');
-    }
-    if (!process.env.RECIPIENT_EMAIL) {
-      throw new Error('RECIPIENT_EMAIL environment variable is not set');
-    }
-
-    console.log(`[${timestamp}] [${requestId}] 📤 Sending email via Resend...`);
-    
-    // Send email using Resend (works with cloud deployments like Render)
-    // Note: 'to' must be an array according to Resend API
-    const emailResult = await resend.emails.send({
-      from: process.env.FROM_EMAIL || 'Star Universal <onboarding@resend.dev>',
-      to: [process.env.RECIPIENT_EMAIL], // Must be an array
-      replyTo: email,
-      subject: `New Foundation Inquiry from ${name}`,
-      html: formatEmailHTML(req.body, 'foundation'),
-      text: formatEmailText(req.body, 'foundation'),
-    });
-    
-    // Log full response for debugging
-    console.log(`[${timestamp}] [${requestId}] 📧 Resend API Response:`, JSON.stringify(emailResult, null, 2));
-    
-    // Check for errors in response
-    if (emailResult.error) {
-      console.error(`[${timestamp}] [${requestId}] ❌ Resend API Error:`, emailResult.error);
-      throw new Error(`Resend API Error: ${JSON.stringify(emailResult.error)}`);
-    }
-    
-    // Resend returns { data: { id: '...' } } on success
-    // But we'll be more lenient - if we get a response without error, consider it success
-    const emailId = emailResult.data?.id || emailResult.id || 'unknown';
-    
-    console.log(`[${timestamp}] [${requestId}] ✅ Email sent successfully:`, {
-      emailId: emailId,
-      recipient: process.env.RECIPIENT_EMAIL,
-      subject: `New Foundation Inquiry from ${name}`,
-      from: process.env.FROM_EMAIL || 'Star Universal <onboarding@resend.dev>',
-      fullResponse: emailResult
-    });
-    
-    res.status(200).json({ message: 'Email sent successfully' });
-  } catch (error) {
-    const errorTimestamp = new Date().toISOString();
-    console.error(`[${errorTimestamp}] [${requestId}] ❌ ERROR - Foundation contact form failed:`, {
-      errorType: error.constructor.name,
-      errorMessage: error.message,
-      errorCode: error.code,
-      stack: error.stack,
-      requestData: {
-        name: req.body.name,
-        email: req.body.email,
-        inquiryType: req.body.inquiryType
+        nodeEnv: process.env.NODE_ENV,
       },
-      environment: {
-        hasResendKey: !!process.env.RESEND_API_KEY,
-        hasRecipientEmail: !!process.env.RECIPIENT_EMAIL,
-        nodeEnv: process.env.NODE_ENV
-      }
     });
-    
-    res.status(500).json({ error: 'Failed to send email' });
+
+    return res.status(500).json({ error: 'Failed to send email' });
   }
-});
+}
 
-// Travel contact form endpoint
-app.post('/api/contact/travel', async (req, res) => {
-  const requestId = `TRAVEL-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-  const timestamp = new Date().toISOString();
-  
-  console.log(`[${timestamp}] [${requestId}] 📧 Travel contact form received:`, {
-    name: req.body.name,
-    email: req.body.email,
-    phone: req.body.phone,
-    tourType: req.body.tourType,
-    destination: req.body.destination,
-    travelDate: req.body.travelDate,
-    ip: req.ip || req.connection.remoteAddress,
-    userAgent: req.get('user-agent')
-  });
-
-  try {
-    const { name, email, phone, tourType, destination, travelDate, travelers, budget, message } = req.body;
-
-    // Basic validation
-    if (!name || !email || !phone || !tourType || !destination || !travelDate) {
-      console.error(`[${timestamp}] [${requestId}] ❌ Validation failed - missing required fields:`, {
-        missing: {
-          name: !name,
-          email: !email,
-          phone: !phone,
-          tourType: !tourType,
-          destination: !destination,
-          travelDate: !travelDate
-        }
-      });
-      return res.status(400).json({ error: 'Missing required fields' });
-    }
-
-    console.log(`[${timestamp}] [${requestId}] ✅ Validation passed, preparing email...`);
-    
-    // Check environment variables
-    if (!process.env.RESEND_API_KEY) {
-      throw new Error('RESEND_API_KEY environment variable is not set');
-    }
-    if (!process.env.RECIPIENT_EMAIL) {
-      throw new Error('RECIPIENT_EMAIL environment variable is not set');
-    }
-
-    console.log(`[${timestamp}] [${requestId}] 📤 Sending email via Resend...`);
-    
-    // Send email using Resend (works with cloud deployments like Render)
-    // Note: 'to' must be an array according to Resend API
-    const emailResult = await resend.emails.send({
-      from: process.env.FROM_EMAIL || 'Star Universal <onboarding@resend.dev>',
-      to: [process.env.RECIPIENT_EMAIL], // Must be an array
-      replyTo: email,
-      subject: `New Travel Inquiry from ${name}`,
-      html: formatEmailHTML(req.body, 'travel'),
-      text: formatEmailText(req.body, 'travel'),
-    });
-    
-    // Log full response for debugging
-    console.log(`[${timestamp}] [${requestId}] 📧 Resend API Response:`, JSON.stringify(emailResult, null, 2));
-    
-    // Check for errors in response
-    if (emailResult.error) {
-      console.error(`[${timestamp}] [${requestId}] ❌ Resend API Error:`, emailResult.error);
-      throw new Error(`Resend API Error: ${JSON.stringify(emailResult.error)}`);
-    }
-    
-    // Resend returns { data: { id: '...' } } on success
-    // But we'll be more lenient - if we get a response without error, consider it success
-    const emailId = emailResult.data?.id || emailResult.id || 'unknown';
-    
-    console.log(`[${timestamp}] [${requestId}] ✅ Email sent successfully:`, {
-      emailId: emailId,
-      recipient: process.env.RECIPIENT_EMAIL,
-      subject: `New Travel Inquiry from ${name}`,
-      from: process.env.FROM_EMAIL || 'Star Universal <onboarding@resend.dev>',
-      fullResponse: emailResult
-    });
-    
-    res.status(200).json({ message: 'Email sent successfully' });
-  } catch (error) {
-    const errorTimestamp = new Date().toISOString();
-    console.error(`[${errorTimestamp}] [${requestId}] ❌ ERROR - Travel contact form failed:`, {
-      errorType: error.constructor.name,
-      errorMessage: error.message,
-      errorCode: error.code,
-      stack: error.stack,
-      requestData: {
-        name: req.body.name,
-        email: req.body.email,
-        tourType: req.body.tourType,
-        destination: req.body.destination
-      },
-      environment: {
-        hasResendKey: !!process.env.RESEND_API_KEY,
-        hasRecipientEmail: !!process.env.RECIPIENT_EMAIL,
-        nodeEnv: process.env.NODE_ENV
-      }
-    });
-    
-    res.status(500).json({ error: 'Failed to send email' });
-  }
-});
+app.post('/api/contact/event', (req, res) => handleContactSubmission('event', req, res));
+app.post('/api/contact/foundation', (req, res) => handleContactSubmission('foundation', req, res));
+app.post('/api/contact/travel', (req, res) => handleContactSubmission('travel', req, res));
+app.post('/api/contact/school', (req, res) => handleContactSubmission('school', req, res));
 
 // Root endpoint - Show server status
 app.get('/', (req, res) => {
@@ -569,6 +367,7 @@ app.get('/', (req, res) => {
           <div class="endpoint">POST /api/contact/event - Event contact form</div>
           <div class="endpoint">POST /api/contact/foundation - Foundation contact form</div>
           <div class="endpoint">POST /api/contact/travel - Travel contact form</div>
+          <div class="endpoint">POST /api/contact/school - School admission enquiry form</div>
         </div>
         <div class="info" style="margin-top: 30px; font-size: 0.9rem; opacity: 0.7;">
           <p>Server deployed</p>

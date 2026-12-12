@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import theme from '../../utils/theme';
 import { useIsMobile } from '../../hooks/useMediaQuery';
 import { sendSchoolInquiry } from '../../api/contactService';
+import { validateEmail, validatePhone } from '../../utils/formValidation';
 
 const ContactSchool = ({ embedded = false, defaultInquiryType = '' }) => {
   const isMobile = useIsMobile();
@@ -23,16 +24,6 @@ const ContactSchool = ({ embedded = false, defaultInquiryType = '' }) => {
     setFormData((prev) => ({ ...prev, inquiryType: defaultInquiryType }));
     setErrors((prev) => (prev?.inquiryType ? { ...prev, inquiryType: '' } : prev));
   }, [defaultInquiryType]);
-
-  const validateEmail = (email) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
-  const validatePhone = (phone) => {
-    const phoneRegex = /^[\d\s\-\+\(\)]{10,}$/;
-    return phoneRegex.test(phone.replace(/\s/g, ''));
-  };
 
   const validateForm = () => {
     const newErrors = {};
@@ -100,7 +91,7 @@ const ContactSchool = ({ embedded = false, defaultInquiryType = '' }) => {
           email: '',
           phone: '',
           childName: '',
-          inquiryType: '',
+          inquiryType: defaultInquiryType || '',
           classApplying: '',
           message: ''
         });

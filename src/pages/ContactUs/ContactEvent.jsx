@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import theme from '../../utils/theme';
 import { sendEventInquiry } from "../../api/contactService";
+import { validateEmail, validatePhone, getLocalTodayISO, isPastDate } from '../../utils/formValidation';
 
 const ContactEvent = () => {
   const location = useLocation();
@@ -30,17 +31,6 @@ const ContactEvent = () => {
     }, 0);
   }, [location?.state?.autofocus]);
 
-  // Validation functions
-  const validateEmail = (email) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
-  const validatePhone = (phone) => {
-    const phoneRegex = /^[\d\s\-\+\(\)]{10,}$/;
-    return phoneRegex.test(phone.replace(/\s/g, ''));
-  };
-
   const validateForm = () => {
     const newErrors = {};
 
@@ -68,13 +58,8 @@ const ContactEvent = () => {
 
     if (!formData.eventDate) {
       newErrors.eventDate = 'Event date is required';
-    } else {
-      const selectedDate = new Date(formData.eventDate);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      if (selectedDate < today) {
-        newErrors.eventDate = 'Event date cannot be in the past';
-      }
+    } else if (isPastDate(formData.eventDate)) {
+      newErrors.eventDate = 'Event date cannot be in the past';
     }
 
     if (formData.guestCount && (parseInt(formData.guestCount) < 1 || parseInt(formData.guestCount) > 10000)) {
@@ -359,7 +344,7 @@ const ContactEvent = () => {
                 name="eventDate"
                 value={formData.eventDate}
                 onChange={handleChange}
-                min={new Date().toISOString().split('T')[0]}
+                min={getLocalTodayISO()}
                 style={errors.eventDate ? errorInputStyle : inputStyle}
                 onFocus={(e) => e.target.style.borderColor = theme.services.events.primary}
                 onBlur={(e) => {

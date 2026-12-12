@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
 import Events from './pages/Events';
 import Foundation from './pages/Foundation';
@@ -26,6 +26,30 @@ import SeoShell from './seo/SeoShell';
 import { eventsFAQs, foundationFAQs, schoolFAQs, travelFAQs } from './content/faqs';
 import { faqPage } from './seo/schema';
 
+
+function RedirectWithQuery({ to }: { to: string }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={`${to}${search}${hash}`} replace />;
+}
+
+function SmartFallback() {
+  const { pathname, search, hash } = useLocation();
+  let decoded = pathname;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    // Keep original pathname if percent-encoding is malformed
+  }
+  const normalized = decoded.toLowerCase().replace(/[^a-z0-9/]/g, '');
+
+  let target = '/';
+  if (normalized.includes('event')) target = '/events';
+  else if (normalized.includes('school') || normalized.startsWith('/schoo')) target = '/school';
+  else if (normalized.includes('foundation') || normalized.startsWith('/foundat')) target = '/foundation';
+  else if (normalized.includes('travel')) target = '/travel';
+
+  return <Navigate to={`${target}${search}${hash}`} replace />;
+}
 
 function App() {
   return (
@@ -129,6 +153,25 @@ function App() {
       {/* Programmatic city+service pages: /events/:serviceSlug-:citySlug */}
       <Route path="/events/:serviceSlug-:citySlug" element={<EventsCityServiceDynamic />} />
 
+      {/* Singular/plural and subpath aliases for primary verticals */}
+      <Route path="/event" element={<RedirectWithQuery to="/events" />} />
+      <Route path="/event/bihar" element={<RedirectWithQuery to="/events/bihar" />} />
+      <Route path="/event/patna" element={<RedirectWithQuery to="/events/patna" />} />
+      <Route
+        path="/event/wedding-planner-patna"
+        element={<RedirectWithQuery to="/events/wedding-planner-patna" />}
+      />
+      <Route path="/event/*" element={<RedirectWithQuery to="/events" />} />
+      <Route path="/events/*" element={<RedirectWithQuery to="/events" />} />
+
+      <Route path="/schools" element={<RedirectWithQuery to="/school" />} />
+      <Route path="/school/*" element={<RedirectWithQuery to="/school" />} />
+      <Route path="/schools/*" element={<RedirectWithQuery to="/school" />} />
+
+      <Route path="/foundations" element={<RedirectWithQuery to="/foundation" />} />
+      <Route path="/foundation/*" element={<RedirectWithQuery to="/foundation" />} />
+      <Route path="/foundations/*" element={<RedirectWithQuery to="/foundation" />} />
+
       <Route
         path="/aboutus"
         element={
@@ -191,6 +234,12 @@ function App() {
           </SeoShell>
         }
       />
+
+      <Route path="/travels" element={<RedirectWithQuery to="/travel" />} />
+      <Route path="/travels/nepal" element={<RedirectWithQuery to="/travel/nepal" />} />
+      <Route path="/travels/india" element={<RedirectWithQuery to="/travel/india" />} />
+      <Route path="/travel/*" element={<RedirectWithQuery to="/travel" />} />
+      <Route path="/travels/*" element={<RedirectWithQuery to="/travel" />} />
 
       {/* Legacy travel routes kept for compatibility; canonicalized to /travel/* */}
       <Route
@@ -345,6 +394,7 @@ function App() {
         }
       />
 
+      <Route path="*" element={<SmartFallback />} />
     </Routes>
   );
 }
